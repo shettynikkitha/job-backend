@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_roles",
+  "info": {
+    "singularName": "job-role",
+    "pluralName": "job-roles",
+    "displayName": "Job-role"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "yearsOfExperience": {
+      "type": "decimal"
+    },
+    "company_name": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "job_roles"
+    },
+    "responsibilites": {
+      "type": "component",
+      "component": "job-role.responsibilities",
+      "repeatable": true
+    },
+    "skilllsets": {
+      "type": "component",
+      "component": "job-role.responsibilities",
+      "repeatable": true
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_job_role_responsibilities",
+  "info": {
+    "displayName": "Points"
+  },
+  "options": {},
+  "attributes": {
+    "Text": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
