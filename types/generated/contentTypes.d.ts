@@ -434,7 +434,7 @@ export interface ApiJobApplicationJobApplication
   extends Struct.CollectionTypeSchema {
   collectionName: 'job_applications';
   info: {
-    displayName: 'job-application';
+    displayName: 'Application';
     pluralName: 'job-applications';
     singularName: 'job-application';
   };
@@ -442,9 +442,11 @@ export interface ApiJobApplicationJobApplication
     draftAndPublish: true;
   };
   attributes: {
+    cover_letter: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    job: Schema.Attribute.Relation<'manyToOne', 'api::job-role.job-role'>;
     job_role: Schema.Attribute.Relation<'oneToOne', 'api::job-role.job-role'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -452,6 +454,9 @@ export interface ApiJobApplicationJobApplication
       'api::job-application.job-application'
     > &
       Schema.Attribute.Private;
+    progress: Schema.Attribute.Enumeration<
+      ['pending', 'reviewing', 'accepted ', 'rejected']
+    >;
     publishedAt: Schema.Attribute.DateTime;
     resume: Schema.Attribute.Media<'files'>;
     updatedAt: Schema.Attribute.DateTime;
@@ -467,7 +472,7 @@ export interface ApiJobApplicationJobApplication
 export interface ApiJobRoleJobRole extends Struct.CollectionTypeSchema {
   collectionName: 'job_roles';
   info: {
-    displayName: 'Job-role';
+    displayName: 'Jobs';
     pluralName: 'job-roles';
     singularName: 'job-role';
   };
@@ -475,6 +480,10 @@ export interface ApiJobRoleJobRole extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    applications: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::job-application.job-application'
+    >;
     company_name: Schema.Attribute.Relation<
       'manyToOne',
       'plugin::users-permissions.user'
@@ -483,23 +492,25 @@ export interface ApiJobRoleJobRole extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     description: Schema.Attribute.Text;
+    experience_level: Schema.Attribute.Enumeration<
+      ['Entry Level', 'Mid Level', 'Senior']
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::job-role.job-role'
     > &
       Schema.Attribute.Private;
-    name: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     responsibilites: Schema.Attribute.Component<
       'job-role.responsibilities',
       true
     >;
     skilllsets: Schema.Attribute.Component<'job-role.responsibilities', true>;
+    title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    yearsOfExperience: Schema.Attribute.Decimal;
   };
 }
 

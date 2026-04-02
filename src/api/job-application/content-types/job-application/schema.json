@@ -4,7 +4,7 @@
   "info": {
     "singularName": "job-application",
     "pluralName": "job-applications",
-    "displayName": "job-application"
+    "displayName": "Application"
   },
   "options": {
     "draftAndPublish": true
@@ -27,6 +27,24 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "plugin::users-permissions.user"
+    },
+    "job": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::job-role.job-role",
+      "inversedBy": "applications"
+    },
+    "cover_letter": {
+      "type": "text"
+    },
+    "progress": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "reviewing",
+        "accepted ",
+        "rejected"
+      ]
     }
   }
 }
